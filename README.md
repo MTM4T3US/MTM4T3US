@@ -15,7 +15,13 @@
 <p><img src="assets/titulo-sobre.svg" width="620" alt="&gt; sobre_mim" /></p>
 
 <p>
-  <img src="assets/terminal.svg" width="620" alt="Mateus Ferreira, 18 anos, de Itumbiara - GO. Aluno do 3º ano do Ensino Médio, concluindo o Técnico em Desenvolvimento de Sistemas. Foco em Engenharia de Software e Cyber Segurança." />
+  <img src="assets/terminal.svg" width="620" alt="Mateus Ferreira, 18 anos, de Itumbiara - GO. Técnico em Desenvolvimento de Sistemas e Ensino Médio completo (SESI GO, 2026). Inglês na Cultura Inglesa. 1º lugar na Seletiva Escolar WorldSkills SENAI 2026. Foco em Engenharia de Software e Cyber Segurança." />
+</p>
+
+<p><img src="assets/titulo-conquistas.svg" width="620" alt="&gt; conquistas" /></p>
+
+<p>
+  <img src="assets/conquista-worldskills.svg" width="830" alt="1º lugar na Seletiva Escolar WorldSkills 2026 – Soluções de Software para Negócios – Escola SENAI Itumbiara/GO" />
 </p>
 
 <p><img src="assets/titulo-foco.svg" width="620" alt="&gt; foco" /></p>
@@ -40,6 +46,12 @@
   <a href="https://github.com/MTM4T3US/fazendas_crud"><img src="assets/projetos/fazendas_crud.svg" width="270" alt="fazendas_crud" /></a>
   <a href="https://github.com/MTM4T3US/logistica_crud"><img src="assets/projetos/logistica_crud.svg" width="270" alt="logistica_crud" /></a>
   <a href="https://github.com/MTM4T3US/biblioteca-crud-python"><img src="assets/projetos/biblioteca-crud-python.svg" width="270" alt="biblioteca-crud-python" /></a>
+</p>
+
+<p><img src="assets/titulo-certificados.svg" width="620" alt="&gt; certificados" /></p>
+
+<p>
+  <img src="assets/certificados.svg" width="620" alt="Cursos e certificados: DevFest Cerrado 2026; Excel Intermediário (SENAR/GO); Linguagem de Programação Python (Fundação Bradesco); AI-900 Fundamentos de IA no Azure (Fundação Bradesco); Google AI Essentials (Coursera)" />
 </p>
 
 <p><img src="assets/titulo-stats.svg" width="620" alt="&gt; estatísticas" /></p>

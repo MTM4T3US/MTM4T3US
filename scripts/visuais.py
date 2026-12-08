@@ -515,6 +515,160 @@ def footer():
     save("footer.svg", svg)
 
 
+# ===================================================================== conquista
+GOLD = "#f5c451"
+GOLD2 = "#ffe28a"
+GOLD3 = "#a8740a"
+
+
+def star_path(cx, cy, r, ri=None, n=5):
+    ri = ri or r * 0.45
+    pts = []
+    for i in range(n * 2):
+        a = -math.pi / 2 + math.pi * i / n
+        rr = r if i % 2 == 0 else ri
+        pts.append(f"{cx + rr * math.cos(a):.1f},{cy + rr * math.sin(a):.1f}")
+    return "M" + " L".join(pts) + " Z"
+
+
+def achievement_card():
+    W, H, R = 840, 270, 14
+    cx, cy, mr = 132, 158, 62
+    stars = "".join(
+        f'<path d="{star_path(cx + 52 * math.cos(2 * math.pi * i / 16), cy + 52 * math.sin(2 * math.pi * i / 16), 4.2)}" fill="{GOLD3}"/>'
+        for i in range(16)
+    )
+    sparkles = "".join(
+        f'<path class="tw" style="animation-delay:{d}s" d="M{x} {y-s} Q{x} {y} {x+s} {y} Q{x} {y} {x} {y+s} Q{x} {y} {x-s} {y} Q{x} {y} {x} {y-s} Z" fill="{GOLD2}"/>'
+        for x, y, s, d in ((52, 92, 7, 0), (214, 110, 6, .7), (60, 226, 5, 1.3), (212, 222, 8, .35), (186, 66, 5, 1.8), (40, 160, 4, 1.1))
+    )
+    bits = "".join(
+        f'<text class="rise" style="animation-delay:{d}s" x="{x}" y="250" font-size="14" fill="{G}" text-anchor="middle">{b}</text>'
+        for x, d, b in ((34, 0, "1"), (70, 1.2, "0"), (196, .6, "1"), (230, 1.9, "0"), (110, 2.4, "1"), (160, 1.5, "0"))
+    )
+    tx = 286
+    tags = tags_svg(["WorldSkills", "SENAI", "Soluções de Software p/ Negócios", "2026"], 196, tx, W - tx - 24, fs=12)
+    bar_w = 300
+    css = ICON_CSS + f"""
+  .swing {{ transform-box: view-box; transform-origin: {cx}px 6px; animation: swing 4s ease-in-out infinite; }}
+  @keyframes swing {{ 0%,100% {{ transform: rotate(-3deg); }} 50% {{ transform: rotate(3deg); }} }}
+  .ring {{ transform-box: view-box; transform-origin: {cx}px {cy}px; animation: spin 24s linear infinite; }}
+  .shine {{ animation: shine 4s ease-in-out infinite; }}
+  @keyframes shine {{ 0%,55% {{ transform: translateX(-150px); }} 85%,100% {{ transform: translateX(150px); }} }}
+  .halo {{ transform-box: fill-box; transform-origin: center; animation: halo 2.6s ease-out infinite; }}
+  @keyframes halo {{ from {{ transform: scale(.9); opacity: .8; }} to {{ transform: scale(1.5); opacity: 0; }} }}
+  .tw {{ transform-box: fill-box; transform-origin: center; animation: tw 2.2s ease-in-out infinite; }}
+  @keyframes tw {{ 0%,100% {{ transform: scale(.2); opacity: 0; }} 50% {{ transform: scale(1); opacity: 1; }} }}
+  .gold {{ animation: goldfl 5s steps(1) infinite; }}
+  @keyframes goldfl {{ 0%,91%,97%,100% {{ opacity:1; }} 92%,94% {{ opacity:.4; }} 93%,95% {{ opacity:.9; }} }}
+  .fill {{ transform-box: fill-box; transform-origin: left; transform: scaleX(0); animation: fill 1.6s cubic-bezier(.2,.8,.2,1) .6s forwards; }}
+  @keyframes fill {{ to {{ transform: scaleX(1); }} }}
+  .late {{ opacity: 0; animation: appear .3s ease-out 2.2s forwards; }}"""
+    extra = f"""
+  <radialGradient id="medal" cx="38%" cy="32%" r="75%">
+    <stop offset="0" stop-color="#fff6cf"/><stop offset=".35" stop-color="{GOLD2}"/>
+    <stop offset=".75" stop-color="{GOLD}"/><stop offset="1" stop-color="{GOLD3}"/>
+  </radialGradient>
+  <linearGradient id="shineg" x1="0" x2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="barg" x1="0" x2="1">
+    <stop offset="0" stop-color="{G3}"/><stop offset=".7" stop-color="{G}"/><stop offset="1" stop-color="{GOLD}"/>
+  </linearGradient>
+  <filter id="glowG" x="-40%" y="-60%" width="180%" height="220%">
+    <feGaussianBlur stdDeviation="4" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <clipPath id="medalclip"><circle cx="{cx}" cy="{cy}" r="{mr}"/></clipPath>"""
+    label = ("Conquista: 1º lugar na Seletiva Escolar WorldSkills 2026, ocupação Soluções de Software "
+             "para Negócios, Escola SENAI Itumbiara/GO")
+    svg = svg_open(W, H, label, extra, css) + f"""
+<g clip-path="url(#round)">
+  {bg(W, H)}
+  <rect x="14" y="14" width="236" height="{H-28}" rx="10" fill="#000f06" fill-opacity=".6" stroke="{G}" stroke-opacity=".3"/>
+  {bits}
+  <circle class="halo" cx="{cx}" cy="{cy}" r="{mr}" fill="none" stroke="{GOLD}" stroke-width="2"/>
+  <g class="swing">
+    <path d="M{cx-44} 14 L{cx-6} {cy-mr+6} L{cx+14} {cy-mr+6} L{cx-18} 14 Z" fill="{G2}"/>
+    <path d="M{cx-35} 14 L{cx-1} {cy-mr+6} L{cx+6} {cy-mr+6} L{cx-27} 14 Z" fill="{GOLD}"/>
+    <path d="M{cx+44} 14 L{cx+6} {cy-mr+6} L{cx-14} {cy-mr+6} L{cx+18} 14 Z" fill="{G2}"/>
+    <path d="M{cx+35} 14 L{cx+1} {cy-mr+6} L{cx-6} {cy-mr+6} L{cx+27} 14 Z" fill="{GOLD}"/>
+    <rect x="{cx-16}" y="{cy-mr-4}" width="32" height="14" rx="3" fill="{GOLD3}" stroke="{GOLD2}"/>
+    <circle cx="{cx}" cy="{cy}" r="{mr}" fill="url(#medal)" stroke="#fff3c4" stroke-width="2" filter="url(#glowG)"/>
+    <circle cx="{cx}" cy="{cy}" r="{mr-17}" fill="none" stroke="{GOLD3}" stroke-width="2"/>
+    <g class="ring">{stars}</g>
+    <text class="b" x="{cx}" y="{cy+12}" font-size="40" fill="#5a3d00" text-anchor="middle">1º</text>
+    <text class="b" x="{cx}" y="{cy+30}" font-size="10" fill="#5a3d00" text-anchor="middle" letter-spacing="2">LUGAR</text>
+    <g clip-path="url(#medalclip)"><rect class="shine" x="{cx-30}" y="{cy-mr}" width="40" height="{2*mr}" fill="url(#shineg)" transform="skewX(-20)"/></g>
+  </g>
+  {sparkles}
+  <text x="{tx}" y="44" font-size="12" fill="{DIM}">[ conquista_01 ]  // worldskills</text>
+  <text class="b gold" x="{tx}" y="92" font-size="44" fill="{GOLD}" filter="url(#glowG)">1º LUGAR</text>
+  <text class="b" x="{tx}" y="124" font-size="18" fill="#eafff0">Seletiva Escolar WorldSkills · 2026</text>
+  <text x="{tx}" y="150" font-size="15" fill="{G}">Soluções de Software para Negócios</text>
+  <text x="{tx}" y="174" font-size="15" fill="{SOFT}">Escola SENAI Itumbiara/GO</text>
+  {tags}
+  <text x="{tx}" y="{H-22}" font-size="14" fill="{DIM}">&gt; ranking</text>
+  <rect x="{tx+84}" y="{H-35}" width="{bar_w}" height="16" rx="4" fill="#000f06" stroke="{G}" stroke-opacity=".5"/>
+  <rect class="fill" x="{tx+86}" y="{H-33}" width="{bar_w-4}" height="12" rx="3" fill="url(#barg)"/>
+  <text class="b late" x="{tx+84+bar_w+14}" y="{H-22}" font-size="16" fill="{GOLD}" filter="url(#glowS)">#1</text>
+  {overlay(W, H)}
+</g>
+{frame(W, H, R, 2)}
+</svg>"""
+    save("conquista-worldskills.svg", svg)
+
+
+# ===================================================================== certificados
+def certificates(items):
+    W, R = 620, 14
+    top, rh = 112, 58
+    H = top + rh * len(items) + 30
+    rows = []
+    lx = 40
+    for i, (date, name, org, chip) in enumerate(items):
+        y = top + i * rh
+        d = 0.5 + i * 0.28
+        cw_chip = len(chip) * 12 * CW + 16
+        rows.append(f"""
+  <g class="row" style="animation-delay:{d:.2f}s">
+    <circle cx="{lx}" cy="{y}" r="6" fill="{TBG}" stroke="{G}" stroke-width="2"/>
+    <circle class="dot" style="animation-delay:{i * 0.4:.1f}s" cx="{lx}" cy="{y}" r="3" fill="{G}"/>
+    <rect x="58" y="{y-12}" width="72" height="22" rx="5" fill="{G}" fill-opacity=".12" stroke="{G}" stroke-opacity=".6"/>
+    <text x="94" y="{y+4}" font-size="12" fill="{G}" text-anchor="middle">{escape(date)}</text>
+    <text class="b" x="144" y="{y+4}" font-size="15" fill="#eafff0">{escape(name)}</text>
+    <text x="144" y="{y+24}" font-size="13" fill="{DIM}">{escape(org)}</text>
+    <rect x="{W-24-cw_chip:.1f}" y="{y-12}" width="{cw_chip:.1f}" height="22" rx="11" fill="{G}" fill-opacity=".12" stroke="{G}" stroke-opacity=".7"/>
+    <text x="{W-24-cw_chip/2:.1f}" y="{y+4}" font-size="12" fill="{G}" text-anchor="middle">{escape(chip)}</text>
+  </g>""")
+    line_len = rh * (len(items) - 1)
+    css = f"""
+  .row {{ opacity: 0; animation: rowin .5s ease-out forwards; }}
+  @keyframes rowin {{ from {{ opacity: 0; transform: translateX(-14px); }} to {{ opacity: 1; transform: translateX(0); }} }}
+  .tl {{ stroke-dasharray: {line_len}; stroke-dashoffset: {line_len}; animation: draw 1.8s ease-out .4s forwards; }}
+  @keyframes draw {{ to {{ stroke-dashoffset: 0; }} }}
+  .dot {{ animation: dot 2.4s ease-in-out infinite; }}
+  @keyframes dot {{ 0%,100% {{ opacity: .25; }} 50% {{ opacity: 1; }} }}"""
+    label = "Cursos e certificados: " + "; ".join(f"{n} ({o}, {d})" for d, n, o, _ in items)
+    svg = svg_open(W, H, label, css=css) + f"""
+<g clip-path="url(#round)">
+  <rect width="{W}" height="{H}" fill="{TBG}"/>
+  <rect width="{W}" height="40" fill="#003a17"/>
+  <line x1="0" y1="40" x2="{W}" y2="40" stroke="{G}" stroke-opacity=".5"/>
+  <circle cx="22" cy="20" r="6" fill="{G}"/><circle cx="42" cy="20" r="6" fill="{G2}"/><circle cx="62" cy="20" r="6" fill="{G3}"/>
+  <text x="{W/2}" y="25" font-size="14" fill="{DIM}" text-anchor="middle">certificados.log</text>
+  <rect y="40" width="{W}" height="{H}" fill="url(#grid)"/>
+  <text x="26" y="74" font-size="17"><tspan fill="{G}" font-weight="700">$</tspan><tspan fill="#eafff0"> cat certificados.log | sort -r</tspan></text>
+  <line class="tl" x1="{lx}" y1="{top}" x2="{lx}" y2="{top + line_len}" stroke="{G}" stroke-opacity=".5" stroke-width="2"/>
+  {''.join(rows)}
+  {overlay(W, H)}
+</g>
+{frame(W, H, R, 2)}
+</svg>"""
+    save("certificados.svg", svg)
+
+
 # ===================================================================== conteúdo
 banner()
 divider()
@@ -523,9 +677,12 @@ terminal([
     ("cmd", "whoami"),
     ("out", "Mateus Ferreira · 18 anos"),
     ("out", "Itumbiara - GO, Brasil"),
-    ("cmd", "cat estudos.txt"),
-    ("out", "3º ano do Ensino Médio"),
+    ("cmd", "cat formacao.txt"),
     ("out", "Técnico em Desenvolvimento de Sistemas"),
+    ("out", "Ensino Médio completo · SESI GO · 2026"),
+    ("out", "Inglês · Cultura Inglesa (8º período)"),
+    ("cmd", "cat conquistas.txt"),
+    ("hi", "[#1] 1º lugar · WorldSkills SENAI 2026"),
     ("cmd", "cat foco.txt"),
     ("hi", "[>] Engenharia de Software"),
     ("hi", "[>] Cyber Segurança"),
@@ -535,10 +692,20 @@ terminal([
     ("end", ""),
 ])
 heading("titulo-sobre.svg", "sobre_mim", 1)
-heading("titulo-foco.svg", "foco", 2)
-heading("titulo-stack.svg", "tecnologias", 3)
-heading("titulo-projetos.svg", "projetos", 4)
-heading("titulo-stats.svg", "estatísticas", 5)
+heading("titulo-conquistas.svg", "conquistas", 2)
+heading("titulo-foco.svg", "foco", 3)
+heading("titulo-stack.svg", "tecnologias", 4)
+heading("titulo-projetos.svg", "projetos", 5)
+heading("titulo-certificados.svg", "certificados", 6)
+heading("titulo-stats.svg", "estatísticas", 7)
+achievement_card()
+certificates([
+    ("11/2026", "DevFest Cerrado", "Conferência de tecnologia · Goiânia-GO", "evento"),
+    ("12/2025", "Excel Intermediário", "SENAR/GO · curso a distância", "15h"),
+    ("07/2025", "Linguagem de Programação Python", "Fundação Bradesco", "18h"),
+    ("06/2025", "AI-900 Fundamentos de IA no Azure", "Fundação Bradesco", "16h"),
+    ("03/2025", "Google AI Essentials", "Google · Coursera", "IA"),
+])
 focus_card("software", 1, ["Engenharia de", "Software"], ["Projetar e construir", "sistemas bem feitos,", "do banco ao front-end."], "code")
 focus_card("cyber", 2, ["Cyber", "Segurança"], ["Proteger sistemas,", "redes e dados contra", "ataques."], "shield")
 project_card("fazendas_crud", "fazendas_crud", ["AgroVoo: monitoramento", "agrícola com drones,", "missões e relatórios."], ["Python", "Flask", "MySQL", "JS"], "drone", 1)

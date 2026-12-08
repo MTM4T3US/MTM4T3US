@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 432" width="620" height="432" role="img" aria-label="Cursos e certificados: DevFest Cerrado (Conferência de tecnologia · Goiânia-GO, 11/2026); Excel Intermediário (SENAR/GO · curso a distância, 12/2025); Linguagem de Programação Python (Fundação Bradesco, 07/2025); AI-900 Fundamentos de IA no Azure (Fundação Bradesco, 06/2025); Google AI Essentials (Google · Coursera, 03/2025)"><defs>
+  <radialGradient id="bgg" cx="50%" cy="35%" r="80%">
+    <stop offset="0" stop-color="#005c25"/>
+    <stop offset=".5" stop-color="#002a11"/>
+    <stop offset="1" stop-color="#000f06"/>
+  </radialGradient>
+  <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+    <path d="M22 0H0V22" fill="none" stroke="#00ff41" stroke-opacity=".08"/>
+  </pattern>
+  <pattern id="lines" width="3" height="3" patternUnits="userSpaceOnUse">
+    <rect width="3" height="1" fill="#000" fill-opacity=".22"/>
+  </pattern>
+  <linearGradient id="scan" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#00ff41" stop-opacity="0"/>
+    <stop offset=".5" stop-color="#00ff41" stop-opacity=".09"/>
+    <stop offset="1" stop-color="#00ff41" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="glow" x="-30%" y="-60%" width="160%" height="220%">
+    <feGaussianBlur stdDeviation="3" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="glowS" x="-30%" y="-60%" width="160%" height="220%">
+    <feGaussianBlur stdDeviation="1.5" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <clipPath id="round"><rect width="620" height="432" rx="14"/></clipPath></defs><style>
+  text { font-family: 'Courier New', Courier, monospace; }
+  .b { font-family: Consolas, 'SF Mono', Menlo, 'DejaVu Sans Mono', 'Courier New', monospace; font-weight: 700; }
+  .blink { animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .scanbar { animation: scan 7s linear infinite; }
+  @keyframes scan { from { transform: translateY(-120px); } to { transform: translateY(432px); } }
+  .run { animation: run 6s linear infinite; }
+  @keyframes run { to { stroke-dashoffset: -2104; } }
+  .spin { transform-box: fill-box; transform-origin: center; animation: spin 8s linear infinite; }
+  .spinr { transform-box: fill-box; transform-origin: center; animation: spin 5s linear infinite reverse; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .show { opacity: 0; animation: appear .2s ease-out forwards; }
+  @keyframes appear { to { opacity: 1; } }
+  .row { opacity: 0; animation: rowin .5s ease-out forwards; }
+  @keyframes rowin { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: translateX(0); } }
+  .tl { stroke-dasharray: 232; stroke-dashoffset: 232; animation: draw 1.8s ease-out .4s forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .dot { animation: dot 2.4s ease-in-out infinite; }
+  @keyframes dot { 0%,100% { opacity: .25; } 50% { opacity: 1; } }</style>
+<g clip-path="url(#round)">
+  <rect width="620" height="432" fill="#001a0c"/>
+  <rect width="620" height="40" fill="#003a17"/>
+  <line x1="0" y1="40" x2="620" y2="40" stroke="#00ff41" stroke-opacity=".5"/>
+  <circle cx="22" cy="20" r="6" fill="#00ff41"/><circle cx="42" cy="20" r="6" fill="#00c832"/><circle cx="62" cy="20" r="6" fill="#0a7a2a"/>
+  <text x="310.0" y="25" font-size="14" fill="#3ddc6a" text-anchor="middle">certificados.log</text>
+  <rect y="40" width="620" height="432" fill="url(#grid)"/>
+  <text x="26" y="74" font-size="17"><tspan fill="#00ff41" font-weight="700">$</tspan><tspan fill="#eafff0"> cat certificados.log | sort -r</tspan></text>
+  <line class="tl" x1="40" y1="112" x2="40" y2="344" stroke="#00ff41" stroke-opacity=".5" stroke-width="2"/>
+  
+  <g class="row" style="animation-delay:0.50s">
+    <circle cx="40" cy="112" r="6" fill="#001a0c" stroke="#00ff41" stroke-width="2"/>
+    <circle class="dot" style="animation-delay:0.0s" cx="40" cy="112" r="3" fill="#00ff41"/>
+    <rect x="58" y="100" width="72" height="22" rx="5" fill="#00ff41" fill-opacity=".12" stroke="#00ff41" stroke-opacity=".6"/>
+    <text x="94" y="116" font-size="12" fill="#00ff41" text-anchor="middle">11/2026</text>
+    <text class="b" x="144" y="116" font-size="15" fill="#eafff0">DevFest Cerrado</text>
+    <text x="144" y="136" font-size="13" fill="#3ddc6a">Conferência de tecnologia · Goiânia-GO</text>
+    <rect x="536.8" y="100" width="59.2" height="22" rx="11" fill="#00ff41" fill-opacity=".12" stroke="#00ff41" stroke-opacity=".7"/>
+    <text x="566.4" y="116" font-size="12" fill="#00ff41" text-anchor="middle">evento</text>
+  </g>
+  <g class="row" style="animation-delay:0.78s">
+    <circle cx="40" cy="170" r="6" fill="#001a0c" stroke="#00ff41" stroke-width="2"/>
+    <circle class="dot" style="animation-delay:0.4s" cx="40" cy="170" r="3" fill="#00ff41"/>
+    <rect x="58" y="158" width="72" height="22" rx="5" fill="#00ff41" fill-opacity=".12" stroke="#00ff41" stroke-opacity=".6"/>
+    <text x="94" y="174" font-size="12" fill="#00ff41" text-anchor="middle">12/2025</text>
+    <text class="b" x="144" y="174" font-size="15" fill="#eafff0">Excel Intermediário</text>
+    <text x="144" y="194" font-size="13" fill="#3ddc6a">SENAR/GO · curso a distância</text>
+    <rect x="558.4" y="158" width="37.6" height="22" rx="11" fill="#00ff41" fill-opacity=".12" stroke="#00ff41" stroke-opacity=".7"/>
+    <text x="577.2" y="174" font-size="12" fill="#00ff41" text-anchor="middle">15h</text>
+  </g>
+  <g class="row" style="animation-delay:1.06s">
+    <circle cx="40" cy="228" r="6" fill="#001a0c" stroke="#00ff41" stroke-width="2"/>
+    <circle class="dot" style="animation-delay:0.8s" cx="40" cy="228" r="3" fill="#00ff41"/>
+    <rect x="58" y="216" width="72" height="22" rx="5" fill="#00ff41" fill-opacity=".12" stroke="#00ff41" stroke-opacity=".6"/>
+    <text x="94" y="232" font-size="12" fill="#00ff41" text-anchor="middle">07/2025</text>
+    <text class="b" x="144" y="232" font-size="15" fill="#eafff0">Linguagem de Programação Python</text>
+    <text x="144" y="252" font-size="13" fill="#3ddc6a">Fundação Bradesco</text>
+    <rect x="558.4" y="216" width="37.6" height="22" rx="11" fill="#00ff41" fill-opacity=".12" stroke="#00ff41" stroke-opacity=".7"/>
+    <text x="577.2" y="232" font-size="12" fill="#00ff41" text-anchor="middle">18h</text>
+  </g>
+  <g class="row" style="animation-delay:1.34s">
+    <circle cx="40" cy="286" r="6" fill="#001a0c" stroke="#00ff41" stroke-width="2"/>
+    <circle class="dot" style="animation-delay:1.2s" cx="40" cy="286" r="3" fill="#00ff41"/>
+    <rect x="58" y="274" width="72" height="22" rx="5" fill="#00ff41" fill-opacity=".12" stroke="#00ff41" stroke-opacity=".6"/>
+    <text x="94" y="290" font-size="12" fill="#00ff41" text-anchor="middle">06/2025</text>
+    <text class="b" x="144" y="290" font-size="15" fill="#eafff0">AI-900 Fundamentos de IA no Azure</text>
+    <text x="144" y="310" font-size="13" fill="#3ddc6a">Fundação Bradesco</text>
+    <rect x="558.4" y="274" width="37.6" height="22" rx="11" fill="#00ff41" fill-opacity=".12" stroke="#00ff41" stroke-opacity=".7"/>
+    <text x="577.2" y="290" font-size="12" fill="#00ff41" text-anchor="middle">16h</text>
+  </g>
+  <g class="row" style="animation-delay:1.62s">
+    <circle cx="40" cy="344" r="6" fill="#001a0c" stroke="#00ff41" stroke-width="2"/>
+    <circle class="dot" style="animation-delay:1.6s" cx="40" cy="344" r="3" fill="#00ff41"/>
+    <rect x="58" y="332" width="72" height="22" rx="5" fill="#00ff41" fill-opacity=".12" stroke="#00ff41" stroke-opacity=".6"/>
+    <text x="94" y="348" font-size="12" fill="#00ff41" text-anchor="middle">03/2025</text>
+    <text class="b" x="144" y="348" font-size="15" fill="#eafff0">Google AI Essentials</text>
+    <text x="144" y="368" font-size="13" fill="#3ddc6a">Google · Coursera</text>
+    <rect x="565.6" y="332" width="30.4" height="22" rx="11" fill="#00ff41" fill-opacity=".12" stroke="#00ff41" stroke-opacity=".7"/>
+    <text x="580.8" y="348" font-size="12" fill="#00ff41" text-anchor="middle">IA</text>
+  </g>
+  <rect class="scanbar" width="620" height="120" fill="url(#scan)"/><rect width="620" height="432" fill="url(#lines)"/>
+</g>
+<rect x="1" y="1" width="618" height="430" rx="13" fill="none" stroke="#00ff41" stroke-opacity=".45" stroke-width="2"/><rect class="run" x="1" y="1" width="618" height="430" rx="13" fill="none" stroke="#00ff41" stroke-width="3" stroke-dasharray="140 1964" filter="url(#glowS)"/>
+</svg>
