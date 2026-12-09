@@ -5,6 +5,7 @@
 </p>
 
 <p>
+  <a href="https://www.linkedin.com/in/mateusferreirabarcelos/"><img src="https://img.shields.io/badge/LinkedIn-Mateus%20Ferreira%20Barcelos-00ff41?style=for-the-badge&logo=linkedin&logoColor=00ff41&labelColor=002a11" alt="LinkedIn Mateus Ferreira Barcelos" /></a>
   <a href="https://instagram.com/mtmt_mateusx"><img src="https://img.shields.io/badge/Instagram-%40mtmt__mateusx-00ff41?style=for-the-badge&logo=instagram&logoColor=00ff41&labelColor=002a11" alt="Instagram @mtmt_mateusx" /></a>
   <a href="mailto:mateusfbarcelos11@gmail.com"><img src="https://img.shields.io/badge/Email-mateusfbarcelos11%40gmail.com-00ff41?style=for-the-badge&logo=gmail&logoColor=00ff41&labelColor=002a11" alt="Email mateusfbarcelos11@gmail.com" /></a>
   <img src="https://komarev.com/ghpvc/?username=MTM4T3US&label=VISITAS&color=00ff41&style=for-the-badge" alt="Visitas ao perfil" />
